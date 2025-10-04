@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 270 50% 5%;
+    --foreground: 275 40% 95%;
+
+    --card: 270 40% 10%;
+    --card-foreground: 275 40% 95%;
+
+    --popover: 270 50% 5%;
+    --popover-foreground: 275 40% 95%;
+
+    --primary: 275 80% 60%;
+    --primary-foreground: 275 40% 95%;
+
+    --secondary: 270 40% 10%;
+    --secondary-foreground: 275 40% 95%;
+
+    --muted: 270 40% 15%;
+    --muted-foreground: 275 20% 65%;
+
+    --accent: 280 100% 80%;
+    --accent-foreground: 270 50% 5%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 270 40% 15%;
+    --input: 270 40% 15%;
+    --ring: 275 80% 60%;
+
+    --radius: 0.75rem;
+
+    --slate-900: 222.2 47.4% 11.2%;
+  }
+
+  .dark {
+    --background: 270 50% 5%;
+    --foreground: 275 40% 95%;
+
+    --card: 270 40% 10%;
+    --card-foreground: 275 40% 95%;
+
+    --popover: 270 50% 5%;
+    --popover-foreground: 275 40% 95%;
+
+    --primary: 275 80% 60%;
+    --primary-foreground: 275 40% 95%;
+
+    --secondary: 270 40% 10%;
+    --secondary-foreground: 275 40% 95%;
+
+    --muted: 270 40% 15%;
+    --muted-foreground: 275 20% 65%;
+
+    --accent: 280 100% 80%;
+    --accent-foreground: 270 50% 5%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 270 40% 15%;
+    --input: 270 40% 15%;
+    --ring: 275 80% 60%;
+
+    --slate-900: 222.2 47.4% 11.2%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Simple Modern Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background) / 0.5);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.7);
+  }
+}
+
+@keyframes marquee-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-marquee-y {
+  animation: marquee-y 40s linear infinite;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate {
+  to {
+    --angle: 360deg;
+  }
+}
+
+.border-gradient {
+  position: relative;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  border-radius: var(--radius);
+}
+
+.border-gradient::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  margin: -1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--angle), transparent 50%, hsl(var(--primary) / 0.7), transparent);
+  animation: rotate 6s linear infinite;
+}
